@@ -1,0 +1,51 @@
+name: Release Plugin
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Pack plugin (.zip + .cwplugin)
+        run: |
+          python3 - <<'PY'
+          import json, os, zipfile
+
+          meta = json.load(open('cwplugin.json', encoding='utf-8'))
+          base = meta['id']
+          skip_dirs = {'.git', '.github', '__pycache__'}
+          files = []
+          for root, dirs, names in os.walk('.'):
+              dirs[:] = [d for d in dirs if d not in skip_dirs]
+              for n in names:
+                  if n.endswith(('.pyc', '.pyo')):
+                      continue
+                  p = os.path.relpath(os.path.join(root, n), '.').replace(os.sep, '/')
+                  if p.startswith('.git/'):
+                      continue
+                  files.append(p)
+          files.sort()
+          for out in (base + '.zip', base + '.cwplugin'):
+              with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
+                  for p in files:
+                      z.write(p, p)
+              print('packed %s: %d bytes, %d files' % (out, os.path.getsize(out), len(files)))
+          PY
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Release v${{ github.ref_name }}
+          files: |
+            *.cwplugin
+            *.zip
+          generate_release_notes: true
