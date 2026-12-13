@@ -4,7 +4,7 @@
 
 ## 安装
 
-- 分发包：从 [Releases](https://github.com/WinDF-NES/cw-bridge-link/releases/latest) 下载 `com.windf.bridge-link.zip`（或同内容的 `com.windf.bridge-link.cwplugin`），共 9 个文件：清单、图标、入口、联动逻辑、README 与四个 QML 页面。
+- 分发包：`sevenendpoint-classwidgets2.cwplugin`（或同内容的 `sevenendpoint-classwidgets2.zip`，从 [Releases](https://github.com/WinDF-NES/cw-bridge-link/releases/latest) 下载），共 9 个文件：清单、图标、入口、联动逻辑、README 与四个 QML 页面。
 - 在 Class Widgets 2 插件管理中选择本地安装该包；也可解压后把整个目录放入其插件目录。
 
 ## 组件

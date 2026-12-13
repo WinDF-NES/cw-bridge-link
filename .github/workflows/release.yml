@@ -18,10 +18,10 @@ jobs:
       - name: Pack plugin (.zip + .cwplugin)
         run: |
           python3 - <<'PY'
-          import json, os, zipfile
+          import os, zipfile
 
-          meta = json.load(open('cwplugin.json', encoding='utf-8'))
-          base = meta['id']
+          # 商店登记的分发名：sevenendpoint-classwidgets2（.zip 与 .cwplugin 同内容）
+          base = 'sevenendpoint-classwidgets2'
           skip_dirs = {'.git', '.github', '__pycache__'}
           files = []
           for root, dirs, names in os.walk('.'):
