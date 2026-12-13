@@ -1,7 +1,7 @@
 {
-  "id": "sevenendpoint-classwidgets2",
+  "id": "com.windf.bridge-link",
   "name": "SevenEndpoint 联动（Class Widgets 2）",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "api_version": ">=0.6.0",
   "entry": "main.py",
   "author": "WinDF / NewEra Studio",

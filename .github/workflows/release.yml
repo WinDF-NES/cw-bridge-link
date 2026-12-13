@@ -20,8 +20,12 @@ jobs:
           python3 - <<'PY'
           import os, zipfile
 
-          # 商店登记的分发名：sevenendpoint-classwidgets2（.zip 与 .cwplugin 同内容）
-          base = 'sevenendpoint-classwidgets2'
+          # 广场分发名必须等于插件 ID 与包内 cwplugin.json 的 id：
+          # plaza.cw.rinlit.cn/api/plugins/<id>/resources/release
+          #   -> github.com/.../releases/latest/download/<id>.cwplugin
+          base = 'com.windf.bridge-link'
+          # 兼容旧链接（曾用名），同字节附带一份
+          legacy = 'sevenendpoint-classwidgets2'
           skip_dirs = {'.git', '.github', '__pycache__'}
           files = []
           for root, dirs, names in os.walk('.'):
@@ -34,7 +38,7 @@ jobs:
                       continue
                   files.append(p)
           files.sort()
-          for out in (base + '.zip', base + '.cwplugin'):
+          for out in (base + '.zip', base + '.cwplugin', legacy + '.zip', legacy + '.cwplugin'):
               with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
                   for p in files:
                       z.write(p, p)
