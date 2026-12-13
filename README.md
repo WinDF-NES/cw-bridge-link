@@ -11,9 +11,9 @@
 
 | widget_id | 名称 | 用途 |
 |---|---|---|
-| `com.windf.bridge-link.security` | SevenEndpoint 安全状态 | 防护状态 / 引擎 / 拦截与隔离计数 |
-| `com.windf.bridge-link.scan` | SevenEndpoint 实时扫描 | 扫描进度 / 威胁数 / 当前文件 |
-| `com.windf.bridge-link.course` | SevenEndpoint 课程联动 | 当前课程 / 剩余时间 / 下一项 |
+| `sevenendpoint-classwidgets2.security` | SevenEndpoint 安全状态 | 防护状态 / 引擎 / 拦截与隔离计数 |
+| `sevenendpoint-classwidgets2.scan` | SevenEndpoint 实时扫描 | 扫描进度 / 威胁数 / 当前文件 |
+| `sevenendpoint-classwidgets2.course` | SevenEndpoint 课程联动 | 当前课程 / 剩余时间 / 下一项 |
 
 每个组件独立添加；QML 通过 `backend` 属性读取数据（`title` / `value` / `detail` / `tone` / `progress` / `online`）。
 

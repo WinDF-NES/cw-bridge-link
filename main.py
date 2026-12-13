@@ -158,7 +158,7 @@ class Plugin(CW2Plugin):
         for target, name, qml_path in widgets:
             try:
                 self.api.widgets.register(
-                    widget_id=f"com.windf.bridge-link.{target}",
+                    widget_id=f"sevenendpoint-classwidgets2.{target}",
                     name=name,
                     qml_path=qml_path,
                     backend_obj=self._models[target],
@@ -371,7 +371,7 @@ class Plugin(CW2Plugin):
             return
         self._notifier_ready = True
         self._notify_init_error = ""
-        provider_id = "com.windf.bridge-link.notify"
+        provider_id = "sevenendpoint-classwidgets2.notify"
         try:
             notification = getattr(self.api, "notification", None)
             if notification is None:

@@ -10,7 +10,7 @@ FluentPage {
     // The host registers the plugin backend under the id declared in
     // cwplugin.json. Keep the same value as the default so get_backend() works
     // even on hosts that do not inject a pluginId context property.
-    property string pluginId: "com.windf.bridge-link"
+    property string pluginId: "sevenendpoint-classwidgets2"
     property var backend: resolveBackend()
     property bool dirty: false
     property string statusMessage: ""
@@ -21,7 +21,8 @@ FluentPage {
         // Try the injected id first, then the plugin id from cwplugin.json and
         // the store directory name. The first object that exposes the settings
         // API is the one we want.
-        var ids = [pluginId, "com.windf.bridge-link", "com.windf.bridge-link-cw"]
+        // 新 id 优先；保留旧 id 作为兼容探测，老用户升级后配置不丢。
+        var ids = [pluginId, "sevenendpoint-classwidgets2", "com.windf.bridge-link", "com.windf.bridge-link-cw"]
         for (var i = 0; i < ids.length; i++) {
             var id = ids[i]
             if (!id) continue
